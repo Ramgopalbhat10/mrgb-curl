@@ -68,6 +68,8 @@ bun run build
 
 # Run the test suite once (Vitest)
 bun run test
+
+bun run test src/path/to/file.test.ts # run a single test file
 ```
 
 ## 📚 Documentation
