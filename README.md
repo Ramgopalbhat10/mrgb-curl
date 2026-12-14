@@ -60,6 +60,16 @@ bun run build
 bun run preview
 ```
 
+## 🧪 Development
+
+```bash
+# Build the project for production
+bun run build
+
+# Run the test suite once (Vitest)
+bun run test
+```
+
 ## 📚 Documentation
 
 Detailed documentation is available in the `docs/` folder:
