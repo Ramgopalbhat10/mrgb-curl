@@ -5,7 +5,6 @@ import { RequestPanel } from './RequestPanel'
 import { ResponseViewer } from './ResponseViewer'
 import { UrlBar } from './UrlBar'
 import { TabBar } from './TabBar'
-import { ThemeToggle } from './ThemeToggle'
 import {
   KeyboardShortcutsModal,
   useKeyboardShortcuts,
@@ -408,7 +407,6 @@ export function AppShell({ className }: AppShellProps) {
             >
               <Keyboard className="h-4 w-4" />
             </Button>
-            <ThemeToggle />
           </div>
         </div>
 

@@ -183,10 +183,8 @@
 **References**: development-guide.md, components-mapping.md
 
 ### Task 5.2: Theme Support
-- [x] Implement dark/light theme toggle
-- [x] Add system theme detection
-- [x] Persist theme preference
-- [x] Ensure all components support themes
+- [x] Implement dark theme
+- [x] Ensure all components use the dark theme
 
 **References**: components-mapping.md, development-guide.md, state-management.md
 

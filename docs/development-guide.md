@@ -380,7 +380,7 @@ const buttonClass = cn(
 - Apply consistent spacing (4px grid)
 - Use design tokens from Tailwind config
 - Ensure responsive design
-- Test with dark/light themes
+- Test with the dark theme
 
 ## Testing Strategy
 

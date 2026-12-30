@@ -90,7 +90,6 @@ export const AppStateSchema = z.object({
   tabs: z.array(RequestTabSchema),
   activeTabId: z.string().optional(),
   settings: z.object({
-    theme: z.enum(['light', 'dark', 'system']).default('system'),
     autoSave: z.boolean().default(true),
     followRedirects: z.boolean().default(true),
     validateSSL: z.boolean().default(true),
