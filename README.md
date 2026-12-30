@@ -8,7 +8,7 @@ A minimal Postman-like web application built for personal use with a clean, mult
 - **Response Display**: Formatted JSON, headers, cookies, status codes, timing
 - **Tab Management**: Multiple request tabs with persistence
 - **Collections**: Organize requests in collections
-- **Dark Theme**: Minimal UI with dark/light theme support
+- **Dark Theme**: Minimal dark-only UI
 
 ## 🛠 Tech Stack
 

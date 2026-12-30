@@ -1,7 +1,6 @@
-import { JsonView, allExpanded, collapseAllNested, darkStyles, defaultStyles } from 'react-json-view-lite'
+import { JsonView, allExpanded, collapseAllNested, darkStyles } from 'react-json-view-lite'
 import 'react-json-view-lite/dist/index.css'
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react'
-import { useSettingsStore } from '@/stores/settingsStore'
+import { forwardRef, useCallback, useImperativeHandle, useMemo, useState } from 'react'
 
 interface JsonViewerProps {
 	data: unknown
@@ -33,45 +32,10 @@ const customDarkStyles: typeof darkStyles = {
 	childFieldsContainer: 'json-view-children',
 }
 
-// Custom light styles
-const customLightStyles: typeof defaultStyles = {
-	...defaultStyles,
-	container: 'json-view-container json-view-light',
-	basicChildStyle: 'json-view-row',
-	label: 'json-view-key-light',
-	nullValue: 'json-view-null-light',
-	undefinedValue: 'json-view-undefined-light',
-	stringValue: 'json-view-string-light',
-	booleanValue: 'json-view-boolean-light',
-	numberValue: 'json-view-number-light',
-	otherValue: 'json-view-other-light',
-	punctuation: 'json-view-punctuation-light',
-	collapseIcon: 'json-view-collapse',
-	expandIcon: 'json-view-expand',
-	collapsedContent: 'json-view-collapsed-content',
-	childFieldsContainer: 'json-view-children',
-}
-
 export const JsonViewer = forwardRef<JsonViewerRef, JsonViewerProps>(
 	function JsonViewer({ data, className, collapsed = false }, ref) {
-		const { theme } = useSettingsStore()
-		const [isDark, setIsDark] = useState(true)
 		const [collapseKey, setCollapseKey] = useState(0)
 		const [isCollapsed, setIsCollapsed] = useState(collapsed === true)
-
-		// Resolve theme
-		useEffect(() => {
-			if (theme === 'system') {
-				const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
-				setIsDark(dark)
-				const handler = (e: MediaQueryListEvent) => setIsDark(e.matches)
-				const mq = window.matchMedia('(prefers-color-scheme: dark)')
-				mq.addEventListener('change', handler)
-				return () => mq.removeEventListener('change', handler)
-			} else {
-				setIsDark(theme === 'dark')
-			}
-		}, [theme])
 
 		// Collapse/expand methods
 		useImperativeHandle(ref, () => ({
@@ -117,7 +81,7 @@ export const JsonViewer = forwardRef<JsonViewerRef, JsonViewerProps>(
 						key={collapseKey}
 						data={data as object}
 						shouldExpandNode={isCollapsed ? collapseAllNested : (collapsed ? shouldExpandNode : allExpanded)}
-						style={isDark ? customDarkStyles : customLightStyles}
+						style={customDarkStyles}
 					/>
 				</div>
 			</div>

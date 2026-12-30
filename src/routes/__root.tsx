@@ -45,6 +45,7 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
+    // Dark-only theme: the root `dark` class keeps Tailwind `dark:` utilities active.
     <html lang="en" className='dark'>
       <head>
         <HeadContent />

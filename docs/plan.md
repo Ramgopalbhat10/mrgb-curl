@@ -274,7 +274,7 @@ const useCollections = () => {
 
 ### Phase 5: Polish & UX
 - Keyboard shortcuts
-- Dark/light theme
+- Dark theme
 - Responsive design
 - Error handling
 
